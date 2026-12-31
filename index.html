@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f1826">
+<title>三羊送福・羊年祝福牆</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    color: #432823;
+    background: #8f1826;
+    --paper: #fff4d9;
+    --gold: #fed47e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, #ca3f3a 0%, transparent 62%),
+      repeating-linear-gradient(135deg, #ffffff0b 0 1px, transparent 1px 19px),
+      #8f1826;
+  }
+  h1, h2, p { margin: 0; }
+  button { cursor: pointer; touch-action: manipulation; font: inherit; }
+  button:focus-visible { outline: 4px solid #126789; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .page {
+    display: flex;
+    flex-direction: column;
+    width: min(95%, 1550px);
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: .85rem 0 1.1rem;
+  }
+  .top {
+    position: relative;
+    text-align: center;
+    color: #fff4d9;
+    padding: .15rem 0 clamp(.65rem, 2vh, 1.3rem);
+  }
+  .top h1 { font-size: clamp(2rem, 4.6vw, 5rem); line-height: 1.18; letter-spacing: .05em; }
+  .top p { margin-top: .35rem; font-size: clamp(1.05rem, 1.7vw, 1.65rem); }
+  .seal {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: .13em;
+    width: 1.4em;
+    aspect-ratio: 1;
+    margin-right: .4em;
+    transform: rotate(-9deg);
+    border: 3px double #a52f27;
+    border-radius: .2em;
+    background: var(--gold);
+    color: #8f1826;
+    font-size: .55em;
+  }
+  .tools {
+    position: absolute;
+    right: 0;
+    top: .25rem;
+    display: flex;
+    gap: .4rem;
+  }
+  .tools button {
+    min-height: 44px;
+    padding: .4rem .75rem;
+    border: 1px solid #f3cc78;
+    border-radius: .6rem;
+    color: #fff4d9;
+    background: #891627;
+    font-size: clamp(.95rem, 1.25vw, 1.15rem);
+    font-weight: 700;
+  }
+  .tools button:focus-visible { outline-color: #fff; }
+  .tools button:hover { background: #741323; }
+  .pasture {
+    position: relative;
+    flex: 1 0 25rem;
+    max-height: 58rem;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(157deg, #f7e8bb, #e4ead2 28%, #cbded0 52%);
+    border: 4px double #ba7a40;
+    border-radius: 1.35rem;
+    box-shadow: 0 .5rem 0 #64101e;
+  }
+  .landscape {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 27% 15%, #fff0bb 0, #fff0bb88 6%, transparent 21%),
+      radial-gradient(ellipse at 44% 22%, #fff5d2aa, transparent 56%);
+  }
+  .hill {
+    position: absolute;
+    width: 106%;
+    height: 65%;
+    border-radius: 50% 50% 0 0 / 42% 40% 0 0;
+  }
+  .hill.far {
+    top: 18%;
+    right: -25%;
+    transform: rotate(-4deg);
+    background: linear-gradient(173deg, #a1b6a5, #c4ccb0 62%);
+  }
+  .hill.middle {
+    top: 24%;
+    left: -23%;
+    transform: rotate(5deg);
+    background: linear-gradient(158deg, #b0be86 8%, #8fa980 61%);
+  }
+  .turf {
+    position: absolute;
+    inset: 29% -12% -18%;
+    border-radius: 52% 53% 0 0 / 21% 17% 0 0;
+    background:
+      radial-gradient(ellipse at 34% 34%, #eeecad99 0, transparent 49%),
+      radial-gradient(ellipse at 74% 52%, #91b95e 0, transparent 44%),
+      radial-gradient(ellipse at 13% 90%, #5c8c50 0, transparent 59%),
+      repeating-linear-gradient(159deg, #f5eab505 0 2px, #45683b05 3px 6px, transparent 7px 10px),
+      linear-gradient(164deg, #c6d690 0, #a8c976 36%, #729f53 94%);
+  }
+  .turf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 22% 30%, #fff4bd33, transparent 47%),
+      repeating-radial-gradient(ellipse at 47% -24%, transparent 0 7px, #4b713609 9px 10px, transparent 11px 18px);
+    mask-image: linear-gradient(transparent, #000 43%);
+  }
+  .tree {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: var(--width);
+    aspect-ratio: 1.18;
+    transform: translate(-50%, -86%);
+  }
+  .tree::before {
+    content: "";
+    position: absolute;
+    left: 31%;
+    right: -34%;
+    top: 85%;
+    height: 18%;
+    transform: rotate(9deg);
+    border-radius: 50%;
+    background: #31593278;
+    filter: blur(clamp(2px, .45vw, 6px));
+  }
+  .trunk {
+    position: absolute;
+    left: 40%;
+    top: 41%;
+    width: 22%;
+    height: 54%;
+    background: linear-gradient(110deg, #bc9360, #87633e 49%, #5b4b33);
+    clip-path: polygon(33% 100%, 37% 49%, 6% 20%, 22% 12%, 48% 36%, 70% 0, 82% 9%, 61% 51%, 73% 93%, 96% 100%);
+  }
+  .crown {
+    position: absolute;
+    inset: 3% 1% 34% 0;
+    overflow: hidden;
+    border-radius: 45% 54% 43% 49% / 55% 62% 34% 35%;
+    background:
+      radial-gradient(ellipse at 26% 29%, #e8e29c90, transparent 49%),
+      radial-gradient(ellipse at 61% 89%, #315f46, transparent 60%),
+      linear-gradient(143deg, #a3ba6a, #6d9a58 51%, #477751);
+    box-shadow: inset 0 -5px 7px #28513b40;
+  }
+  .crown::before {
+    content: "";
+    position: absolute;
+    inset: 11% 5% 5% 8%;
+    border-radius: 44% 48% 40% 44%;
+    background:
+      radial-gradient(ellipse at 19% 37%, #d3dc8e66 0 16%, transparent 28%),
+      radial-gradient(ellipse at 43% 20%, #c2d18c7a 0 16%, transparent 30%),
+      radial-gradient(ellipse at 74% 43%, #a9bf7770 0 12%, transparent 26%),
+      radial-gradient(ellipse at 35% 84%, #7aa357ad 0 18%, transparent 29%),
+      radial-gradient(ellipse at 84% 77%, #315d3b47 0 20%, transparent 33%);
+  }
+  .tree.distant { opacity: .68; }
+  .tree.distant .crown { box-shadow: none; }
+  .tree.distant::before { opacity: .5; }
+  .tree.near .crown { border-radius: 50% 46% 42% 50% / 63% 52% 39% 33%; }
+  .tree.near .trunk { transform: rotate(7deg); }
+  .stones {
+    position: absolute;
+    top: 80%;
+    left: 4%;
+    width: clamp(2rem, 9vw, 8rem);
+    height: clamp(.8rem, 3vw, 3rem);
+    border-radius: 55% 48% 32% 37%;
+    background: linear-gradient(155deg, #d9d3a8 11%, #a6ae85 47%, #76896d 79%);
+    box-shadow: .35rem .35rem .65rem #466c4780;
+    transform: rotate(-7deg);
+  }
+  .stones::after {
+    content: "";
+    position: absolute;
+    width: 48%;
+    height: 64%;
+    left: 83%;
+    top: 49%;
+    border-radius: 52% 59% 29% 47%;
+    background: linear-gradient(150deg, #d0cc9f, #829a76 83%);
+  }
+  .grass {
+    position: absolute;
+    inset-block-start: var(--top);
+    inset-inline-start: var(--left);
+    width: clamp(7px, 1.4vw, 21px);
+    height: 8px;
+    transform: rotate(var(--angle)) scale(var(--depth));
+    transform-origin: bottom;
+    color: #416e37;
+    opacity: .45;
+  }
+  .grass::before, .grass::after {
+    content: "";
+    position: absolute;
+    inset: 0 49% 0 0;
+    border: solid currentColor;
+    border-width: 0 2px 1px 0;
+    border-radius: 0 85% 40% 0;
+  }
+  .grass::after { inset: 19% 0 0 49%; transform: scaleX(-1); }
+  .grass.flower { opacity: .95; }
+  .grass.flower::before {
+    inset: -4px auto auto 22%;
+    width: 5px;
+    height: 5px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff4bd;
+    box-shadow: 5px 3px #f5dda0, 1px -4px #ffffde, -3px 3px #f6e0a5;
+  }
+  .sheep-card, .prompt {
+    --ink: #852c33;
+    --tint: #f9dddd;
+    --line: #be777b;
+    --accent: #b94147;
+  }
+  [data-family="fortune"] {
+    --ink: #754509;
+    --tint: #ffebbc;
+    --line: #bc8d46;
+    --accent: #b77512;
+  }
+  [data-family="joy"] {
+    --ink: #2f563b;
+    --tint: #deebd2;
+    --line: #78956f;
+    --accent: #42734d;
+  }
+  .sheep-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .15rem;
+    width: max-content;
+    min-height: 52px;
+    padding: .22rem .38rem;
+    border: 0;
+    border-radius: .7rem;
+    background: transparent;
+    color: var(--ink);
+    font-size: clamp(.85rem, 1.25vw, 1.55rem);
+    font-weight: 800;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sheep-card[data-selected] { opacity: 0; }
+  .sheep-card:hover .tag, .sheep-card:focus-visible .tag { background: #fff9e9; }
+  .tag {
+    position: relative;
+    padding: .2em .45em;
+    border: 1px solid var(--line);
+    border-radius: .45em;
+    background: var(--tint);
+    box-shadow: 0 2px 0 #24371924;
+  }
+  .tag::before {
+    content: "";
+    position: absolute;
+    left: -.34em;
+    top: calc(50% - .2em);
+    width: .4em;
+    height: .4em;
+    transform: rotate(45deg);
+    background: inherit;
+    border-left: inherit;
+    border-bottom: inherit;
+  }
+  .sheep {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    --size: clamp(3rem, min(6.6vw, 13.5vh), 8.2rem);
+    width: var(--size);
+    aspect-ratio: 1.13;
+    flex: none;
+  }
+  .sheep::before {
+    content: "";
+    position: absolute;
+    inset: 78% -7% 3% 7%;
+    border-radius: 50%;
+    background: #365b3770;
+    transform: rotate(6deg);
+    filter: blur(1.5px);
+  }
+  .sheep-card .sheep { scale: var(--perspective, 1); transform-origin: 45% 88%; }
+  .body {
+    position: absolute;
+    inset: 0;
+    transform-origin: 40% 75%;
+  }
+  .sheep-card[data-activity="rest"] .body { transform: translateY(6%) scaleY(.83); }
+  .sheep-card[data-activity="rest"] .legs { opacity: .3; }
+  .sheep-card[data-activity="graze"] .head { transform: translateY(18%) rotate(15deg); }
+  .sheep-card[data-activity="graze"] .face::before { animation: nibble 1s ease-in-out infinite alternate; }
+  .sheep-card[data-activity="walk"] .legs { animation: trot .7s ease-in-out infinite alternate; }
+  .sheep-card[data-activity="play"] .body { animation: hop 1s ease-in-out infinite; }
+  .pasture[data-paused] .sheep-card *, .sheep-card:hover * { animation-play-state: paused !important; }
+  @keyframes nibble { to { transform: translateY(6%); } }
+  @keyframes trot { to { transform: skewX(17deg); } }
+  @keyframes hop { 0%, 65%, 100% { transform: translateY(0); } 35% { transform: translateY(-13%) rotate(-4deg); } }
+  .sheep .legs {
+    position: absolute;
+    inset: 65% 23% 13% 20%;
+    background: repeating-linear-gradient(90deg, #584337 0 16%, transparent 16% 27%);
+    clip-path: polygon(0 0, 100% 0, 98% 98%, 5% 100%);
+  }
+  .sheep .wool {
+    position: absolute;
+    inset: 22% 20% 20% 3%;
+    border-radius: 47%;
+    background: #e9d2b6;
+  }
+  .sheep .wool::before, .sheep .wool::after {
+    content: "";
+    position: absolute;
+    inset: -18% 12% 5%;
+    border-radius: 44%;
+    background: #fff3df;
+  }
+  .sheep .wool::after { inset: 6% -6% 6%; }
+  .sheep .head { position: absolute; inset: 0 -5% 0 27%; }
+  .sheep .ears {
+    position: absolute;
+    inset: 32% 9% 49%;
+    background: #57403a;
+    border-radius: 70% 70% 55% 55%;
+    transform: rotate(var(--tilt));
+  }
+  .sheep .face {
+    position: absolute;
+    inset: 29% 24% 18%;
+    border-radius: 45% 45% 47% 47%;
+    background: #57403a;
+    transform: rotate(var(--tilt));
+  }
+  .sheep .face::before {
+    content: "";
+    position: absolute;
+    inset: 37% 21% 22%;
+    background:
+      radial-gradient(circle at 20% 22%, #fff7e6 0 9%, transparent 12%),
+      radial-gradient(circle at 80% 22%, #fff7e6 0 9%, transparent 12%),
+      radial-gradient(ellipse at 50% 66%, #f5b79e 0 12%, transparent 16%);
+  }
+  .sheep .tuft {
+    position: absolute;
+    inset: 16% 28% 57%;
+    border-radius: 44%;
+    background: #fff3df;
+    transform: rotate(var(--tilt));
+  }
+  .sheep .gift {
+    position: absolute;
+    bottom: 10%;
+    left: 15%;
+    width: 26%;
+    height: 23%;
+  }
+  .sheep[data-family="peace"] .gift {
+    bottom: 17%;
+    left: 49%;
+    width: 24%;
+    height: 10%;
+    border-radius: 45%;
+    background: #bc454b;
+    transform: rotate(-13deg);
+  }
+  .sheep[data-family="peace"] .gift::after {
+    content: "";
+    position: absolute;
+    top: 40%;
+    left: 5%;
+    width: 34%;
+    height: 210%;
+    border-radius: 20%;
+    transform: rotate(25deg);
+    background: repeating-linear-gradient(#cf5d61 0 4px, #f9bc9a 4px 6px);
+  }
+  .sheep[data-family="fortune"] .gift {
+    height: 18%;
+    border: 1px solid #996020;
+    border-radius: 20% 20% 43% 43%;
+    background: linear-gradient(#fce4a0, #dda33c);
+    box-shadow: inset 0 -2px #bd7924;
+  }
+  .sheep[data-family="fortune"] .gift::after {
+    content: "";
+    position: absolute;
+    inset: -36% 23% 50%;
+    border-radius: 60% 60% 33% 33%;
+    background: #ffe0a1;
+    border: 1px solid #be8532;
+  }
+  .sheep[data-family="joy"] .gift {
+    width: 22%;
+    border: 1px solid #a63436;
+    border-radius: 45%;
+    background: repeating-linear-gradient(90deg, transparent 0 25%, #fbcc723e 26% 32%), #cf4648;
+  }
+  .sheep[data-family="joy"] .gift::before, .sheep[data-family="joy"] .gift::after {
+    content: "";
+    position: absolute;
+    left: 28%;
+    right: 28%;
+    height: 14%;
+    background: #e8ac54;
+  }
+  .sheep[data-family="joy"] .gift::before { top: -10%; }
+  .sheep[data-family="joy"] .gift::after { bottom: -10%; }
+  dialog {
+    width: min(91vw, 850px);
+    max-height: 91vh;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 4px double #ce8a48;
+    border-radius: 1.2rem;
+    background: var(--paper);
+    color: #432823;
+    box-shadow: 0 1rem 5rem #3f0c1b75;
+  }
+  dialog::backdrop { background: #42121caa; }
+  .prompt { padding: clamp(.9rem, 3vw, 2.65rem); }
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--ink);
+    margin-bottom: .65rem;
+  }
+  .prompt-header h2 { font-size: clamp(1.65rem, 3.7vw, 3rem); line-height: 1.2; }
+  .family-name { font-size: clamp(.95rem, 1.5vw, 1.3rem); font-weight: 700; margin-bottom: .2rem; }
+  #question { font-size: clamp(1.18rem, 2.5vw, 2rem); line-height: 1.45; }
+  .example {
+    margin: .85rem 0;
+    border-left: 5px solid var(--accent);
+    border-radius: .35rem .6rem .6rem .35rem;
+    background: var(--tint);
+    color: var(--ink);
+    padding: .65rem .85rem;
+    line-height: 1.45;
+  }
+  #phrase { font-size: clamp(1.28rem, 2.75vw, 2.15rem); margin-bottom: .2rem; }
+  #example, .write { font-size: clamp(1.02rem, 1.75vw, 1.45rem); }
+  .write { line-height: 1.5; }
+  .back {
+    display: block;
+    margin: .9rem auto 0;
+    min-height: 50px;
+    border: 2px solid #c88346;
+    border-radius: .65rem;
+    background: #951d30;
+    color: #fff4d9;
+    padding: .5rem 1.25rem;
+    font-size: clamp(1.1rem, 2vw, 1.55rem);
+    font-weight: 800;
+  }
+  .back:hover { background: #731525; }
+  @media (max-width: 760px) {
+    .top { padding-top: 2.95rem; }
+    .pasture { min-height: 29rem; }
+    .sheep-card .sheep { --size: clamp(2.4rem, 8vw, 3.8rem); }
+    .tools button { min-height: 38px; }
+  }
+  @media (max-width: 460px) {
+    .sheep-card { padding: .15rem .22rem; font-size: .78rem; }
+    .sheep-card .sheep { --size: clamp(1.85rem, 9vw, 2.4rem); }
+  }
+  @media (max-width: 325px) {
+    .pasture { min-height: 36rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheep-card * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="tools">
+      <button id="motion" type="button">暫停走動</button>
+      <button id="fullscreen" type="button">⛶ 全螢幕</button>
+    </div>
+    <h1><span class="seal" aria-hidden="true">羊</span>三羊送福</h1>
+    <p>點一隻羊找靈感，把祝福寫在小卡上。</p>
+  </header>
+  <section class="pasture" id="flocks" aria-label="草地上的十二隻羊"></section>
+</main>
+
+<dialog id="idea" aria-labelledby="topic" aria-describedby="question">
+  <div class="prompt" id="prompt">
+    <header class="prompt-header">
+      <div id="mascot" aria-hidden="true"></div>
+      <div>
+        <p class="family-name" id="family-name"></p>
+        <h2 id="topic"></h2>
+      </div>
+    </header>
+    <p id="question"></p>
+    <div class="example">
+      <p id="phrase"></p>
+      <p id="example"></p>
+    </div>
+    <p class="write">拿一張小卡，用自己的話寫一句祝福，再貼到祝福牆上。</p>
+    <form method="dialog"><button class="back" type="submit" autofocus>放回羊群</button></form>
+  </div>
+</dialog>
+
+<script>
+  "use strict";
+
+  const families = [
+    {
+      id: "peace", name: "平安羊",
+      ideas: [
+        { topic: "照顧身體", question: "想一位你關心的家人。新的一年，你希望他的身體怎麼樣？", phrase: "身體健康", example: "祝阿嬤身體健康，每天都能和朋友去散步。" },
+        { topic: "安心出門", question: "家人過年要出遠門，你希望他們一路上怎麼樣？", phrase: "一路平安", example: "祝爸爸一路平安，開開心心回家過年。" },
+        { topic: "家裡團聚", question: "全家一起吃年夜飯時，你想送大家哪一句祝福？", phrase: "闔家平安", example: "祝我們全家平平安安，一起吃好幾頓熱鬧的飯。" },
+        { topic: "新年心願", question: "你想起哪一位家人有個還沒完成的心願？你會怎麼祝福他？", phrase: "心想事成", example: "祝哥哥心想事成，和家人一起去看海的願望早日實現。" }
+      ]
+    },
+    {
+      id: "fortune", name: "如意羊",
+      ideas: [
+        { topic: "學新本領", question: "想一位正在學新本領的同學。你想怎麼為他加油？", phrase: "學業進步", example: "祝你學業進步，把想學會的乘法慢慢練熟。" },
+        { topic: "練習有成", question: "有人正在練球、練琴或畫畫。你希望他做到哪一件事？", phrase: "心想事成", example: "祝你心想事成，練會最喜歡的那首曲子。" },
+        { topic: "迎接新學期", question: "如果開學第一天遇見老師，你想送老師什麼新年祝福？", phrase: "萬事如意", example: "祝老師萬事如意，新學期每天都有讓您開心的事。" },
+        { topic: "開始新計畫", question: "有位同學想在新的一年開始讀一套書。你想怎麼祝福他？", phrase: "三陽開泰", example: "祝你三陽開泰，新年有個好開頭，順利讀完第一本！" }
+      ]
+    },
+    {
+      id: "joy", name: "歡喜羊",
+      ideas: [
+        { topic: "第一次來", question: "如果有位同學第一次走進圖書館，你想留哪句話歡迎他？", phrase: "新年快樂", example: "新年快樂！願你今天找到一本讓你捨不得放下的書。" },
+        { topic: "遇見好書", question: "想像有人正在書架前找書。你希望他遇見一本怎樣的書？", phrase: "心想事成", example: "祝你心想事成，剛好借到一直想看的那本故事書。" },
+        { topic: "謝謝幫忙", question: "有人幫你找到書、教你借書。你會怎麼謝謝他，也送上祝福？", phrase: "萬事如意", example: "謝謝你幫我找到那本科學書。祝你新的一年萬事如意！" },
+        { topic: "分享好心情", question: "有人來圖書館休息一下。你希望他離開時帶著什麼心情？", phrase: "喜氣洋洋", example: "祝你喜氣洋洋，看完一段好笑的故事，帶著笑容回家。" }
+      ]
+    }
+  ];
+
+  const flocks = document.querySelector("#flocks");
+  const dialog = document.querySelector("#idea");
+  const fullscreen = document.querySelector("#fullscreen");
+  const motionButton = document.querySelector("#motion");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const activities = ["graze", "walk", "rest", "play", "walk"];
+  const edge = 6;
+  let paused = reducedMotion.matches;
+  let frameId = null;
+  let previousFrame = null;
+  let activeTime = 0;
+  let selectedSheep = null;
+  let pointedSheep = null;
+
+  function sheep(family, index) {
+    const tilt = [-8, 6, 0, -4, 8][index];
+    return `<span class="sheep" aria-hidden="true" data-family="${family}" style="--tilt:${tilt}deg">
+      <span class="body">
+        <span class="legs"></span><span class="wool"></span>
+        <span class="head"><span class="ears"></span><span class="face"></span><span class="tuft"></span></span>
+        <span class="gift"></span>
+      </span>
+    </span>`;
+  }
+
+  function showIdea(family, index, button) {
+    const idea = family.ideas[index];
+    document.querySelector("#prompt").dataset.family = family.id;
+    document.querySelector("#mascot").innerHTML = sheep(family.id, index);
+    document.querySelector("#family-name").textContent = family.name;
+    document.querySelector("#topic").textContent = idea.topic;
+    document.querySelector("#question").textContent = idea.question;
+    document.querySelector("#phrase").textContent = `參考賀詞｜${idea.phrase}`;
+    document.querySelector("#example").textContent = idea.example;
+    // Safari does not always focus a button when it is tapped.
+    button.focus({ preventScroll: true });
+    selectedSheep = button;
+    button.dataset.selected = "";
+    dialog.showModal();
+    syncMotion();
+  }
+
+  const grass = Array.from({ length: 89 }, (_, index) => {
+    const left = 1 + (index * 137.51) % 97;
+    const top = 36 + (index * 19.37) % 62;
+    const angle = index * 13 % 47 - 23;
+    const depth = (.38 + (top - 36) / 72).toFixed(2);
+    const flower = index % 9 === 5 ? " flower" : "";
+    return `<span class="grass${flower}" style="--left:${left}%;--top:${top}%;--angle:${angle}deg;--depth:${depth}"></span>`;
+  }).join("");
+
+  const trees = [
+    { size: "distant", left: 62, top: 33, width: 4 },
+    { size: "distant", left: 67, top: 32, width: 3 },
+    { size: "distant", left: 70, top: 34, width: 4.5 },
+    { size: "distant", left: 38, top: 34, width: 4.5 },
+    { size: "distant", left: 42, top: 35, width: 3.5 },
+    { size: "middle", left: 10, top: 45, width: 16 },
+    { size: "middle", left: 23, top: 39, width: 8 },
+    { size: "near", left: 94, top: 57, width: 22 }
+  ].map(({ size, left, top, width }) => `
+    <span class="tree ${size}" style="--left:${left}%;--top:${top}%;--width:${width}%">
+      <span class="trunk"></span><span class="crown"></span>
+    </span>`).join("");
+
+  const entries = families[0].ideas.flatMap((_, index) => families.map(family => ({ family, index })));
+  flocks.innerHTML = `<div class="landscape" aria-hidden="true">
+    <div class="hill far"></div><div class="hill middle"></div><div class="turf"></div>
+    ${trees}${grass}<span class="stones"></span>
+  </div>` + entries.map(({ family, index }) => `
+    <button class="sheep-card" type="button" data-family="${family.id}" data-index="${index}"
+      aria-label="${family.name}，${family.ideas[index].topic}" aria-haspopup="dialog">
+      ${sheep(family.id, index)}
+      <span class="tag">${family.name}</span>
+    </button>`).join("");
+
+  const herd = [...flocks.querySelectorAll(".sheep-card")].map((button, index) => {
+    const sheepState = { button, heading: Math.random() * Math.PI * 2, nextChange: 1800 + Math.random() * 6500 };
+    button.dataset.activity = activities[index % activities.length];
+    return sheepState;
+  });
+  let fieldWidth = 0;
+  let fieldHeight = 0;
+  let fieldTop = 0;
+
+  function placeSheep(member) {
+    member.button.style.transform = `translate(${member.x}px, ${member.y}px)`;
+    const depth = (member.y - fieldTop) / (fieldHeight - fieldTop);
+    member.button.style.setProperty("--perspective", (.86 + depth * .2).toFixed(2));
+  }
+
+  function layoutHerd() {
+    fieldWidth = flocks.clientWidth;
+    fieldHeight = flocks.clientHeight;
+    fieldTop = Math.round(fieldHeight * .28);
+    const columns = fieldWidth >= 565 ? 4 : fieldWidth >= 285 ? 3 : 2;
+    const rows = Math.ceil(herd.length / columns);
+    const cellWidth = (fieldWidth - edge * 2) / columns;
+    const cellHeight = (fieldHeight - fieldTop - edge * 2) / rows;
+    herd.forEach((member, index) => {
+      member.width = member.button.offsetWidth;
+      member.height = member.button.offsetHeight;
+      const xDrift = ((index * 11 % 9) / 8 - .5) * .55;
+      const yDrift = ((index * 7 % 13) / 12 - .5) * .63;
+      member.x = edge + index % columns * cellWidth + (cellWidth - member.width) * (.5 + xDrift);
+      member.y = fieldTop + edge + Math.floor(index / columns) * cellHeight + (cellHeight - member.height) * (.5 + yDrift);
+      placeSheep(member);
+    });
+  }
+
+  function turn(member) {
+    member.heading += Math.PI * (.7 + Math.random() * .6);
+  }
+
+  function advanceHerd(elapsed) {
+    activeTime += elapsed;
+    for (const member of herd) {
+      if (member.button === pointedSheep || member.button === document.activeElement) continue;
+      if (activeTime >= member.nextChange) {
+        member.button.dataset.activity = activities[Math.floor(Math.random() * activities.length)];
+        member.nextChange = activeTime + 3200 + Math.random() * 6200;
+      }
+      const activity = member.button.dataset.activity;
+      if (activity === "graze" || activity === "rest") continue;
+      const speed = activity === "play" ? .023 : .013;
+      const x = member.x + Math.cos(member.heading) * elapsed * speed;
+      const y = member.y + Math.sin(member.heading) * elapsed * speed;
+      const outside = x < edge || y < fieldTop + edge
+        || x + member.width > fieldWidth - edge || y + member.height > fieldHeight - edge;
+      const tooClose = herd.some(other => other !== member
+        && x < other.x + other.width + 3 && x + member.width + 3 > other.x
+        && y < other.y + other.height + 3 && y + member.height + 3 > other.y);
+      if (outside || tooClose) {
+        turn(member);
+        continue;
+      }
+      member.x = x;
+      member.y = y;
+      placeSheep(member);
+    }
+  }
+
+  function animate(time) {
+    if (previousFrame !== null) advanceHerd(Math.min(time - previousFrame, 40));
+    previousFrame = time;
+    frameId = requestAnimationFrame(animate);
+  }
+
+  function syncMotion() {
+    const stopped = paused || dialog.open;
+    flocks.toggleAttribute("data-paused", stopped);
+    motionButton.textContent = paused ? "繼續走動" : "暫停走動";
+    if (stopped && frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+      previousFrame = null;
+    } else if (!stopped && frameId === null) {
+      frameId = requestAnimationFrame(animate);
+    }
+  }
+
+  flocks.addEventListener("click", event => {
+    const button = event.target.closest(".sheep-card");
+    if (!button || selectedSheep) return;
+    const family = families.find(group => group.id === button.dataset.family);
+    showIdea(family, Number(button.dataset.index), button);
+  });
+  flocks.addEventListener("pointerover", event => {
+    if (event.pointerType === "mouse") pointedSheep = event.target.closest(".sheep-card");
+  });
+  flocks.addEventListener("pointerleave", () => { pointedSheep = null; });
+  dialog.addEventListener("close", () => {
+    selectedSheep?.removeAttribute("data-selected");
+    if (selectedSheep?.matches(":focus-visible")) selectedSheep.focus({ preventScroll: true });
+    else selectedSheep?.blur();
+    selectedSheep = null;
+    pointedSheep = null;
+    syncMotion();
+  });
+  motionButton.addEventListener("click", () => {
+    paused = !paused;
+    syncMotion();
+  });
+  reducedMotion.addEventListener("change", event => {
+    paused = event.matches;
+    syncMotion();
+  });
+  layoutHerd();
+  new ResizeObserver(layoutHerd).observe(flocks);
+  syncMotion();
+
+  if (!document.fullscreenEnabled) fullscreen.hidden = true;
+  fullscreen.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.textContent = "請用瀏覽器的全螢幕功能";
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    fullscreen.textContent = document.fullscreenElement ? "⛶ 結束全螢幕" : "⛶ 全螢幕";
+  });
+</script>
+</body>
+</html>
